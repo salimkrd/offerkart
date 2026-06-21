@@ -15,7 +15,7 @@ function DealImage({ deal }) {
         />
       ) : null}
       <div className={`deal-image-placeholder ${deal.image ? '' : 'is-visible'}`} aria-hidden="true">
-        <span className="placeholder-icon">₹</span>
+        <span className="placeholder-icon">&#8377;</span>
       </div>
       <span className="discount-badge">{deal.discount}</span>
     </div>
@@ -35,7 +35,10 @@ export default function LatestDeals() {
             <article className="deal-card" key={deal.title}>
               <DealImage deal={deal} />
               <div className="deal-content">
-                <p className="platform-name">{deal.platform}</p>
+                <div className="deal-card-head">
+                  <p className="platform-name">{deal.platform}</p>
+                  <span>Verified</span>
+                </div>
                 <h3>{deal.title}</h3>
                 <div className="price-row">
                   <span className="old-price">{deal.oldPrice}</span>

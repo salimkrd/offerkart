@@ -127,6 +127,7 @@ p {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   min-height: 48px;
   padding: 13px 22px;
   border: 0;
@@ -264,14 +265,31 @@ p {
 }
 
 .hero {
+  position: relative;
   min-height: calc(100vh - 78px);
   padding-top: 82px;
   background:
-    radial-gradient(circle at top left, rgba(255, 193, 7, 0.22), transparent 31%),
-    linear-gradient(135deg, #fff8f1 0%, var(--white) 50%, var(--light-blue) 100%);
+    radial-gradient(circle at 12% 12%, rgba(255, 193, 7, 0.24), transparent 28%),
+    radial-gradient(circle at 88% 18%, rgba(10, 46, 115, 0.1), transparent 30%),
+    linear-gradient(135deg, #fff8f1 0%, var(--white) 48%, var(--light-blue) 100%);
+  overflow: hidden;
+}
+
+.hero::after {
+  position: absolute;
+  right: -120px;
+  bottom: -170px;
+  width: 420px;
+  height: 420px;
+  border: 58px solid rgba(255, 107, 0, 0.08);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
 }
 
 .hero-grid {
+  position: relative;
+  z-index: 1;
   display: grid;
   grid-template-columns: minmax(0, 1.03fr) minmax(340px, 0.97fr);
   align-items: center;
@@ -290,6 +308,37 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
+}
+
+.hero-stats {
+  display: grid;
+  max-width: 610px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.hero-stats div {
+  padding: 14px 16px;
+  border: 1px solid rgba(10, 46, 115, 0.1);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 10px 28px rgba(6, 27, 70, 0.06);
+}
+
+.hero-stats strong {
+  display: block;
+  color: var(--primary-navy);
+  font-size: 1.22rem;
+  line-height: 1.1;
+}
+
+.hero-stats span {
+  display: block;
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 700;
 }
 
 .trust-badges {
@@ -319,6 +368,17 @@ p {
     var(--dark-navy);
   box-shadow: var(--shadow);
   overflow: hidden;
+}
+
+.hero-visual::after {
+  position: absolute;
+  top: -90px;
+  right: -90px;
+  width: 210px;
+  height: 210px;
+  border-radius: 50%;
+  background: rgba(255, 193, 7, 0.16);
+  content: '';
 }
 
 .hero-visual::before {
@@ -427,6 +487,26 @@ p {
   margin-top: 46px;
   padding: 20px;
   background: #fff7dd;
+}
+
+.visual-platforms {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  max-width: 390px;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 22px auto 0;
+}
+
+.visual-platforms span {
+  padding: 8px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--white);
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 .coupon-cut {
@@ -610,6 +690,7 @@ p {
 
 .deal-card {
   overflow: hidden;
+  background: var(--white);
   transition: transform 180ms ease, box-shadow 180ms ease;
 }
 
@@ -621,14 +702,22 @@ p {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  background: var(--light-gray);
+  border-bottom: 1px solid var(--border);
+  background:
+    radial-gradient(circle at center, rgba(255, 193, 7, 0.16), transparent 35%),
+    linear-gradient(145deg, var(--white), var(--light-gray));
 }
 
 .deal-image {
   width: 100%;
   height: 100%;
-  padding: 18px;
+  padding: 22px;
   object-fit: contain;
+  transition: transform 180ms ease;
+}
+
+.deal-card:hover .deal-image {
+  transform: scale(1.04);
 }
 
 .deal-image-placeholder {
@@ -671,11 +760,30 @@ p {
 }
 
 .deal-content {
+  display: grid;
   padding: 24px;
 }
 
+.deal-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.deal-card-head span {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: var(--light-blue);
+  color: var(--primary-navy);
+  font-size: 0.7rem;
+  font-weight: 800;
+}
+
 .platform-name {
-  margin-bottom: 6px;
+  margin-bottom: 0;
   color: var(--primary-orange);
   font-size: 0.8rem;
   font-weight: 800;
@@ -685,6 +793,7 @@ p {
 .price-row {
   display: flex;
   align-items: baseline;
+  justify-content: space-between;
   gap: 12px;
   margin: 18px 0 20px;
 }
@@ -967,6 +1076,7 @@ p {
 
   .hero {
     min-height: auto;
+    padding-bottom: 76px;
   }
 
   .hero-visual {
@@ -978,6 +1088,11 @@ p {
   .category-grid,
   .benefits-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .main-nav {
+    gap: 16px;
+    font-size: 0.88rem;
   }
 }
 
@@ -1004,7 +1119,25 @@ p {
   }
 
   .hero-copy {
-    text-align: left;
+    text-align: center;
+  }
+
+  .hero-subtitle {
+    margin-right: auto;
+    margin-left: auto;
+  }
+
+  .hero-actions {
+    justify-content: center;
+  }
+
+  .hero-stats {
+    max-width: none;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .trust-badges {
+    justify-content: center;
   }
 
   .hero-visual {
@@ -1018,6 +1151,10 @@ p {
   .contact-grid,
   .about-grid {
     gap: 28px;
+  }
+
+  .community-inner {
+    text-align: center;
   }
 }
 
@@ -1056,6 +1193,10 @@ p {
 
   .nav-cta {
     margin-top: 4px;
+  }
+
+  .main-nav .btn {
+    justify-self: stretch;
   }
 
   .card-grid,
@@ -1106,6 +1247,7 @@ p {
   .hero-actions,
   .cta-actions {
     display: grid;
+    justify-items: stretch;
   }
 
   .hero-actions .btn,
@@ -1115,6 +1257,10 @@ p {
 
   .trust-badges {
     display: grid;
+  }
+
+  .hero-stats {
+    grid-template-columns: 1fr;
   }
 
   .hero-visual {
@@ -1136,6 +1282,10 @@ p {
 
   .coupon-card {
     margin-top: 28px;
+  }
+
+  .visual-platforms {
+    justify-content: center;
   }
 
   .floating-badge {
@@ -1207,8 +1357,12 @@ p {
   }
 
   .hero-visual {
-    min-height: 390px;
+    min-height: auto;
     padding: 16px;
+  }
+
+  .hero-visual::before {
+    inset: 12px;
   }
 
   .deal-alert {
@@ -1234,6 +1388,15 @@ p {
     align-items: flex-start;
   }
 
+  .visual-platforms {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .visual-platforms span {
+    text-align: center;
+  }
+
   .coupon-cut {
     width: 42px;
     height: 42px;
@@ -1253,6 +1416,7 @@ p {
 
   .price-row {
     flex-wrap: wrap;
+    justify-content: flex-start;
   }
 
   .about-brand-panel {
@@ -1269,5 +1433,19 @@ p {
 
   .footer-brand img {
     width: 150px;
+  }
+}
+
+@media (max-width: 768px) {
+  .main-nav {
+    top: 72px;
+    max-height: calc(100vh - 72px);
+  }
+}
+
+@media (max-width: 640px) {
+  .main-nav {
+    top: 70px;
+    max-height: calc(100vh - 70px);
   }
 }

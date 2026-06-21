@@ -21,6 +21,20 @@ export default function Hero() {
               Follow on Instagram
             </a>
           </div>
+          <div className="hero-stats" aria-label="OfferKart deal coverage">
+            <div>
+              <strong>6+</strong>
+              <span>Shopping platforms</span>
+            </div>
+            <div>
+              <strong>Daily</strong>
+              <span>Deal alerts</span>
+            </div>
+            <div>
+              <strong>Free</strong>
+              <span>Community updates</span>
+            </div>
+          </div>
           <div className="trust-badges" aria-label="OfferKart trust badges">
             <span>Daily Deal Updates</span>
             <span>Verified Offers</span>
@@ -38,16 +52,22 @@ export default function Hero() {
           </div>
           <div className="visual-card deal-main">
             <div className="deal-main-top">
-              <span className="mini-icon">₹</span>
+              <span className="mini-icon">&#8377;</span>
               <div>
                 <p>Smart Savings</p>
-                <h2>₹799</h2>
+                <h2>&#8377;799</h2>
               </div>
             </div>
             <div className="deal-meter">
               <span />
             </div>
             <small>Amazon deals, Flipkart offers, Meesho deals, Shopsy deals</small>
+          </div>
+          <div className="visual-platforms" aria-label="Featured deal platforms">
+            <span>Amazon</span>
+            <span>Flipkart</span>
+            <span>Meesho</span>
+            <span>Ajio</span>
           </div>
           <div className="visual-card coupon-card">
             <span className="coupon-cut" />
