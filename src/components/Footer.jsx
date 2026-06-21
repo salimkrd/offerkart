@@ -54,7 +54,7 @@ export default function Footer() {
         </div>
       </div>
       <div className="container footer-bottom">
-        <p>© 2026 OfferKart. All Rights Reserved.</p>
+        <p>&copy; 2026 OfferKart. All Rights Reserved.</p>
       </div>
     </footer>
   );
